@@ -61,8 +61,8 @@ label{font-size:12px;color:var(--mut);display:block;margin:10px 0 4px}
 .btn.ghost{background:#1c1c1f;border:1px solid var(--edge);color:var(--txt)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sec{font-size:12px;color:var(--mut);margin:12px 0 6px;letter-spacing:.5px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0e0e10;border-top:2px solid var(--red);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:100;touch-action:manipulation}
-@media (min-width:760px){nav{grid-template-columns:repeat(10,auto);justify-content:center}}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0e0e10;border-top:2px solid var(--red);display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:100;touch-action:manipulation}
+@media (min-width:760px){nav{grid-template-columns:repeat(11,auto);justify-content:center}}
 nav::-webkit-scrollbar{display:none}
 nav button{font-family:Oswald;font-size:12px;padding:10px 4px;min-height:40px;border-radius:6px;color:var(--mut);background:#1a1a1d;border:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav button.on{background:var(--red);color:#fff}
@@ -390,6 +390,7 @@ body.s2 #snow{display:block}
   <button data-v="ranks">RANKS</button>
   <button data-v="s2">❄ S2</button>
   <button data-v="setup">SETUP</button>
+  <button data-link="merger/">⇄ MERGER</button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -1491,6 +1492,7 @@ function resetCfg(){ store('amps_cfg'); CFG=Object.assign({},DEFAULTS); loadAll(
 function loadFile(inp,slot){ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ MANUAL[slot]=parseCSV(r.result); toast(f.name+' loaded'); loadAll(); }; r.readAsText(f,'utf-8'); }
 
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.link){ location.href=b.dataset.link; return; }
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   store('amps_tab',b.dataset.v); window.scrollTo(0,0);
